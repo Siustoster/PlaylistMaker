@@ -12,10 +12,13 @@ import kotlinx.coroutines.flow.Flow
 interface TrackDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTrack(track: TrackEntity)
+
     @Query("DELETE FROM tracks_fav WHERE trackId = :trackId")
-    suspend fun deleteTrack(trackId:String)
+    suspend fun deleteTrack(trackId: String)
+
     @Query("Select * FROM tracks_fav order by id desc")
     fun getFavTracks(): Flow<List<TrackEntity>>
+
     @Query("Select trackId from tracks_fav")
-    suspend fun  getFavTracksIds():List<String>
+    fun getFavTracksIds(): Flow<List<String>>
 }

@@ -1,6 +1,6 @@
 package com.example.playlistmaker.di
 
-import com.example.playlistmaker.data.favorites.FavTrackInteractor
+import com.example.playlistmaker.domain.media.FavTrackInteractor
 import com.example.playlistmaker.data.search.HistoryRepositoryImpl
 import com.example.playlistmaker.data.search.SearchHistoryImpl
 import com.example.playlistmaker.data.search.SharedPreferencesRepositoryImpl

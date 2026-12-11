@@ -5,7 +5,8 @@ import android.media.MediaPlayer
 import androidx.room.Room
 import com.example.playlistmaker.data.NetworkClient
 import com.example.playlistmaker.data.db.AppDatabase
-import com.example.playlistmaker.data.db.FavTrackRepository
+import com.example.playlistmaker.domain.media.FavTrackRepository
+import com.example.playlistmaker.data.db.dao.TrackDao
 import com.example.playlistmaker.data.favorites.FavTrackRepositoryImpl
 import com.example.playlistmaker.data.network.ItunesInterfaceApi
 import com.example.playlistmaker.data.network.RetrofitNetworkClient
@@ -38,6 +39,9 @@ val dataModule = module {
     single {
         Room.databaseBuilder(androidContext(), AppDatabase::class.java, "playlistmaker.db")
             .build()
+    }
+    single<TrackDao> {
+        get<AppDatabase>().trackDao()
     }
     single<FavTrackRepository> {
         FavTrackRepositoryImpl(get())

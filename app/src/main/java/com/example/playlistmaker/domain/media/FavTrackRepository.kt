@@ -1,11 +1,11 @@
-package com.example.playlistmaker.data.favorites
+package com.example.playlistmaker.domain.media
 
 import com.example.playlistmaker.domain.models.Track
 import kotlinx.coroutines.flow.Flow
 
-interface FavTrackInteractor {
+interface FavTrackRepository {
     fun getFavTracks(): Flow<List<Track>>
     suspend fun addToFavorites(track: Track)
-    suspend fun deleteFavTrack(trackId: String)
-    fun getFavTracksIds(): Flow<List<String>>
+    suspend fun deleteFavTrack(trackId:String)
+    fun getFavTracksIds() : Flow<List<String>>
 }

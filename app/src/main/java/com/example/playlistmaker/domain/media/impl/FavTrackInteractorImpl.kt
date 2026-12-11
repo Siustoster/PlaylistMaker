@@ -1,7 +1,7 @@
 package com.example.playlistmaker.domain.media.impl
 
-import com.example.playlistmaker.data.db.FavTrackRepository
-import com.example.playlistmaker.data.favorites.FavTrackInteractor
+import com.example.playlistmaker.domain.media.FavTrackRepository
+import com.example.playlistmaker.domain.media.FavTrackInteractor
 import com.example.playlistmaker.domain.models.Track
 import kotlinx.coroutines.flow.Flow
 

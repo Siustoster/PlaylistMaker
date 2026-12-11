@@ -4,7 +4,7 @@ import com.example.playlistmaker.data.NetworkClient
 import com.example.playlistmaker.data.TrackMapper
 import com.example.playlistmaker.data.dto.TrackApiRequest
 import com.example.playlistmaker.data.dto.TrackApiResponse
-import com.example.playlistmaker.data.favorites.FavTrackInteractor
+import com.example.playlistmaker.domain.media.FavTrackInteractor
 import com.example.playlistmaker.domain.search.TrackRepository
 import com.example.playlistmaker.domain.models.Track
 import kotlinx.coroutines.flow.Flow
