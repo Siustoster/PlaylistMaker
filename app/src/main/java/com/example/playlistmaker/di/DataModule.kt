@@ -2,7 +2,12 @@ package com.example.playlistmaker.di
 
 import android.content.Context
 import android.media.MediaPlayer
+import androidx.room.Room
 import com.example.playlistmaker.data.NetworkClient
+import com.example.playlistmaker.data.db.AppDatabase
+import com.example.playlistmaker.domain.media.FavTrackRepository
+import com.example.playlistmaker.data.db.dao.TrackDao
+import com.example.playlistmaker.data.favorites.FavTrackRepositoryImpl
 import com.example.playlistmaker.data.network.ItunesInterfaceApi
 import com.example.playlistmaker.data.network.RetrofitNetworkClient
 import com.example.playlistmaker.data.player.PlayerRepositoryImpl
@@ -31,6 +36,14 @@ val dataModule = module {
         )
     }
     factory { Gson() }
-
-
+    single {
+        Room.databaseBuilder(androidContext(), AppDatabase::class.java, "playlistmaker.db")
+            .build()
+    }
+    single<TrackDao> {
+        get<AppDatabase>().trackDao()
+    }
+    single<FavTrackRepository> {
+        FavTrackRepositoryImpl(get())
+    }
 }
