@@ -1,6 +1,8 @@
 package com.example.playlistmaker.di
 
 import com.example.playlistmaker.domain.media.FavTrackInteractor
+import com.example.playlistmaker.domain.media.PlaylistInteractor
+import com.example.playlistmaker.domain.media.impl.PlaylistInteractorImpl
 import com.example.playlistmaker.data.search.HistoryRepositoryImpl
 import com.example.playlistmaker.data.search.SearchHistoryImpl
 import com.example.playlistmaker.data.search.SharedPreferencesRepositoryImpl
@@ -38,6 +40,7 @@ val domainModule = module {
     }
 
     single<FavTrackInteractor> { FavTrackInteractorImpl(get()) }
+    factory<PlaylistInteractor> { PlaylistInteractorImpl(get()) }
 
     factory<HistoryRepository> {
         HistoryRepositoryImpl(SearchHistoryImpl(get(), get()), get())

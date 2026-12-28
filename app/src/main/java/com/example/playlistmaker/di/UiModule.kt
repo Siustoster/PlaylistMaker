@@ -1,7 +1,9 @@
 package com.example.playlistmaker.di
 
+import androidx.lifecycle.SavedStateHandle
 import com.example.playlistmaker.ui.media.view_model.FavouritesViewModel
 import com.example.playlistmaker.ui.media.view_model.MediaViewModel
+import com.example.playlistmaker.ui.media.view_model.NewPlaylistViewModel
 import com.example.playlistmaker.ui.media.view_model.PlaylistViewModel
 import com.example.playlistmaker.ui.player.view_model.PlayerViewModel
 import com.example.playlistmaker.ui.search.view_model.SearchViewModel
@@ -11,7 +13,7 @@ import org.koin.dsl.module
 
 val uiModule = module {
     viewModel {
-        PlayerViewModel(get(), get())
+        PlayerViewModel(get(), get(), get())
     }
     viewModel {
         SearchViewModel(get(), get())
@@ -20,6 +22,9 @@ val uiModule = module {
         SettingsViewModel(get(), get())
     }
     viewModel { MediaViewModel() }
-    viewModel { PlaylistViewModel() }
+    viewModel { PlaylistViewModel(get()) }
+    viewModel { (handle: SavedStateHandle) ->
+        NewPlaylistViewModel(handle, get())
+    }
     viewModel { FavouritesViewModel(get()) }
 }

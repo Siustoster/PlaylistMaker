@@ -5,8 +5,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.playlistmaker.domain.media.FavTrackInteractor
+import com.example.playlistmaker.domain.media.PlaylistInteractor
+import com.example.playlistmaker.domain.models.Playlist
 import com.example.playlistmaker.domain.models.Track
 import com.example.playlistmaker.domain.player.PlayerInteractor
+import com.example.playlistmaker.utils.SingleLiveEvent
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -25,9 +28,15 @@ data class PlayerState(
     val isPlaying: Boolean get() = status == PlayerStatus.PLAYING
 }
 
+data class AddToPlaylistResult(
+    val playlistName: String,
+    val isAdded: Boolean
+)
+
 class PlayerViewModel(
     private val playerInteractor: PlayerInteractor,
-    private val favTrackInteractor: FavTrackInteractor
+    private val favTrackInteractor: FavTrackInteractor,
+    private val playlistInteractor: PlaylistInteractor
 ) : ViewModel() {
 
     companion object {
@@ -44,6 +53,14 @@ class PlayerViewModel(
         MutableLiveData(PlayerState(PlayerStatus.DEFAULT, DEFAULT_POSITION, false))
     val state: LiveData<PlayerState> = mutableState
 
+    private val mutablePlaylists = MutableLiveData<List<Playlist>>(emptyList())
+    val playlists: LiveData<List<Playlist>> = mutablePlaylists
+
+    private val mutableAddToPlaylistResult = SingleLiveEvent<AddToPlaylistResult>()
+    val addToPlaylistResult: LiveData<AddToPlaylistResult> = mutableAddToPlaylistResult
+
+    private var isAddingToPlaylist = false
+
     init {
         playerInteractor.setOnPreparedListener {
             mutableState.value = mutableState.value?.copy(status = PlayerStatus.PREPARED)
@@ -54,6 +71,11 @@ class PlayerViewModel(
                 status = PlayerStatus.PREPARED,
                 position = DEFAULT_POSITION
             )
+        }
+        viewModelScope.launch {
+            playlistInteractor.getPlaylists().collect { playlists ->
+                mutablePlaylists.value = playlists
+            }
         }
     }
 
@@ -119,6 +141,23 @@ class PlayerViewModel(
 
             delay(FAV_CLICK_DEBOUNCE)
             isClickAllowed = true
+        }
+    }
+
+    fun onPlaylistClicked(track: Track, playlist: Playlist) {
+        if (isAddingToPlaylist) return
+
+        isAddingToPlaylist = true
+        viewModelScope.launch {
+            try {
+                val isAdded = playlistInteractor.addTrackToPlaylist(track, playlist)
+                mutableAddToPlaylistResult.value = AddToPlaylistResult(
+                    playlistName = playlist.name,
+                    isAdded = isAdded
+                )
+            } finally {
+                isAddingToPlaylist = false
+            }
         }
     }
 

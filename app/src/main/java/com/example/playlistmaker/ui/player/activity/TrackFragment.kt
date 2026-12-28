@@ -4,11 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.playlistmaker.R
@@ -16,6 +20,7 @@ import com.example.playlistmaker.databinding.FragmentTrackBinding
 import com.example.playlistmaker.domain.models.Track
 import com.example.playlistmaker.ui.player.view_model.PlayerViewModel
 import com.example.playlistmaker.utils.Utilities
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
@@ -36,6 +41,8 @@ class TrackFragment : Fragment() {
 
     private lateinit var binding: FragmentTrackBinding
     private val viewModel: PlayerViewModel by viewModel()
+    private lateinit var bottomSheetBehavior: BottomSheetBehavior<LinearLayout>
+    private lateinit var playlistsAdapter: PlaylistBottomSheetAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -53,6 +60,7 @@ class TrackFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val track = BundleCompat.getParcelable(requireArguments(), ARG_TRACK, Track::class.java)?:return
         bindTrack(track)
+        setupBottomSheet(track)
 
         observeViewModel()
 
@@ -65,6 +73,59 @@ class TrackFragment : Fragment() {
            viewModel.onFavClicked(track)
         }
 
+    }
+
+    private fun setupBottomSheet(track: Track) {
+        playlistsAdapter = PlaylistBottomSheetAdapter(emptyList()) { playlist ->
+            viewModel.onPlaylistClicked(track, playlist)
+        }
+        binding.playlistsRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        binding.playlistsRecyclerView.adapter = playlistsAdapter
+
+        binding.playlistsBottomSheet.isSaveEnabled = false
+        binding.playlistsBottomSheet.isSaveFromParentEnabled = false
+        bottomSheetBehavior = BottomSheetBehavior.from(binding.playlistsBottomSheet).apply {
+            state = BottomSheetBehavior.STATE_HIDDEN
+        }
+
+        val backPressedCallback = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() {
+                bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            }
+        }
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            backPressedCallback
+        )
+
+        bottomSheetBehavior.addBottomSheetCallback(
+            object : BottomSheetBehavior.BottomSheetCallback() {
+                override fun onStateChanged(bottomSheet: View, newState: Int) {
+                    val isHidden = newState == BottomSheetBehavior.STATE_HIDDEN
+                    binding.overlay.isVisible = !isHidden
+                    backPressedCallback.isEnabled = !isHidden
+                }
+
+                override fun onSlide(bottomSheet: View, slideOffset: Float) {
+                    binding.overlay.alpha = (slideOffset + 1f).coerceIn(0f, 1f)
+                }
+            }
+        )
+
+        binding.playlistsBottomSheet.post {
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+        }
+
+        binding.addToPlaylistButton.setOnClickListener {
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
+        }
+        binding.overlay.setOnClickListener {
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+        }
+        binding.bottomSheetNewPlaylistButton.setOnClickListener {
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            findNavController().navigate(R.id.action_trackFragment_to_newPlaylistFragment)
+        }
     }
 
     private fun bindTrack(track: Track) {
@@ -120,10 +181,27 @@ class TrackFragment : Fragment() {
                 else R.drawable.ic_fav_button_51
             )
         }
+        viewModel.playlists.observe(viewLifecycleOwner) { playlists ->
+            playlistsAdapter.update(playlists)
+        }
+        viewModel.addToPlaylistResult.observe(viewLifecycleOwner) { result ->
+            val message = if (result.isAdded) {
+                bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+                getString(R.string.track_added_to_playlist, result.playlistName)
+            } else {
+                getString(R.string.track_already_in_playlist, result.playlistName)
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onPause() {
         super.onPause()
         viewModel.pause()
+    }
+
+    override fun onDestroyView() {
+        binding.playlistsRecyclerView.adapter = null
+        super.onDestroyView()
     }
 }

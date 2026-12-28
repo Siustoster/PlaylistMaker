@@ -36,4 +36,23 @@
     <string name="new_playlist">Новый плейлист</string>
     <string name="playlist_error_placeholder_text">Вы не создали\n ни одного плейлиста</string>
     <string name="fav_error_placeholder_text">Ваша медиатека пуста</string>
+    <string name="playlist_name_hint">Название*</string>
+    <string name="new_playlist_title">Новый плейлист</string>
+    <string name="playlist_description_hint">Описание</string>
+    <string name="create_playlist">Создать</string>
+    <string name="finish_playlist_creation_title">Завершить создание плейлиста?</string>
+    <string name="finish_playlist_creation_message">Все несохраненные данные будут потеряны</string>
+    <string name="playlist_creation_cancel">Отмена</string>
+    <string name="playlist_creation_finish">Завершить</string>
+    <string name="playlist_created">Плейлист %1$s создан</string>
+    <string name="playlist_creation_error">Не удалось создать плейлист</string>
+    <string name="add_to_playlist_title">Добавить в плейлист</string>
+    <string name="track_added_to_playlist">Добавлено в плейлист %1$s</string>
+    <string name="track_already_in_playlist">Трек уже добавлен в плейлист %1$s</string>
+    <plurals name="playlist_tracks_count">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d треков</item>
+    </plurals>
 </resources>

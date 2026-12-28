@@ -8,4 +8,10 @@
     <color name="back_button">#FFFFFFFF</color>
     <color name="bottom_nav_unselected">#FFFFFFFF</color>
     <color name="bottom_nav_background">#1A1B22</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="screen_background">#1A1B22</color>
+    <color name="text_field_hint">#E6E8EB</color>
+    <color name="text_field_outline">#E6E8EB</color>
+    <color name="bottom_sheet_handle">#AEAFB4</color>
+    <color name="cover_placeholder_background">#1A1B22</color>
 </resources>
