@@ -101,18 +101,25 @@ class NewPlaylistFragment : Fragment() {
     }
 
     private fun applyBottomInset() {
-        val button = binding.playlistCreateButton
-        val initialBottomMargin =
-            (button.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
+        val scrollView = binding.playlistContentScroll
+        val initialPaddingLeft = scrollView.paddingLeft
+        val initialPaddingTop = scrollView.paddingTop
+        val initialPaddingRight = scrollView.paddingRight
+        val initialPaddingBottom = scrollView.paddingBottom
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-            val systemBarBottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
-            val layoutParams = button.layoutParams as ViewGroup.MarginLayoutParams
-            layoutParams.bottomMargin = initialBottomMargin + systemBarBottom
-            button.layoutParams = layoutParams
+        ViewCompat.setOnApplyWindowInsetsListener(scrollView) { view, insets ->
+            val bottomInset = insets.getInsets(
+                WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.systemBars()
+            ).bottom
+            view.setPadding(
+                initialPaddingLeft,
+                initialPaddingTop,
+                initialPaddingRight,
+                initialPaddingBottom + bottomInset
+            )
             insets
         }
-        binding.root.requestApplyInsets()
+        ViewCompat.requestApplyInsets(scrollView)
     }
 
     private fun closeScreen() {

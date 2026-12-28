@@ -3,6 +3,7 @@ package com.example.playlistmaker.ui.media.view_model
 import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.playlistmaker.domain.media.PlaylistInteractor
@@ -11,6 +12,7 @@ import com.example.playlistmaker.utils.SingleLiveEvent
 import kotlinx.coroutines.launch
 
 class NewPlaylistViewModel(
+    private val savedStateHandle: SavedStateHandle,
     private val playlistInteractor: PlaylistInteractor
 ) : ViewModel() {
     private val mutableCoverUri = MutableLiveData<Uri>()
@@ -24,7 +26,14 @@ class NewPlaylistViewModel(
 
     private var isSaving = false
 
+    init {
+        savedStateHandle.get<String>(COVER_URI_KEY)
+            ?.let(Uri::parse)
+            ?.let(::onCoverSelected)
+    }
+
     fun onCoverSelected(uri: Uri) {
+        savedStateHandle[COVER_URI_KEY] = uri.toString()
         mutableCoverUri.value = uri
     }
 
@@ -48,5 +57,9 @@ class NewPlaylistViewModel(
                 isSaving = false
             }
         }
+    }
+
+    private companion object {
+        const val COVER_URI_KEY = "new_playlist_cover_uri"
     }
 }

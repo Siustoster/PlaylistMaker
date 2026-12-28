@@ -150,7 +150,7 @@ class PlayerViewModel(
         isAddingToPlaylist = true
         viewModelScope.launch {
             try {
-                val isAdded = playlistInteractor.addTrackToPlaylist(track.trackId, playlist)
+                val isAdded = playlistInteractor.addTrackToPlaylist(track, playlist)
                 mutableAddToPlaylistResult.value = AddToPlaylistResult(
                     playlistName = playlist.name,
                     isAdded = isAdded

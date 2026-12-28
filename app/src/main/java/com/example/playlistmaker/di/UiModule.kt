@@ -1,5 +1,6 @@
 package com.example.playlistmaker.di
 
+import androidx.lifecycle.SavedStateHandle
 import com.example.playlistmaker.ui.media.view_model.FavouritesViewModel
 import com.example.playlistmaker.ui.media.view_model.MediaViewModel
 import com.example.playlistmaker.ui.media.view_model.NewPlaylistViewModel
@@ -22,6 +23,8 @@ val uiModule = module {
     }
     viewModel { MediaViewModel() }
     viewModel { PlaylistViewModel(get()) }
-    viewModel { NewPlaylistViewModel(get()) }
+    viewModel { (handle: SavedStateHandle) ->
+        NewPlaylistViewModel(handle, get())
+    }
     viewModel { FavouritesViewModel(get()) }
 }
