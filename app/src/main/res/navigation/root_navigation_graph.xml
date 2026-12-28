@@ -13,6 +13,9 @@
         <action
             android:id="@+id/action_mediaFragment_to_trackFragment"
             app:destination="@id/trackFragment" />
+        <action
+            android:id="@+id/action_mediaFragment_to_newPlaylistFragment"
+            app:destination="@id/newPlaylistFragment" />
     </fragment>
     <fragment
         android:id="@+id/searchFragment"
@@ -32,5 +35,13 @@
         android:id="@+id/trackFragment"
         android:name="com.example.playlistmaker.ui.player.activity.TrackFragment"
         android:label="fragment_track"
-        tools:layout="@layout/fragment_track" />
+        tools:layout="@layout/fragment_track">
+        <action
+            android:id="@+id/action_trackFragment_to_newPlaylistFragment"
+            app:destination="@id/newPlaylistFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/newPlaylistFragment"
+        android:name="com.example.playlistmaker.ui.media.activity.NewPlaylistFragment"
+        android:label="NewPlaylistFragment" />
 </navigation>

@@ -1,0 +1,29 @@
+package com.example.playlistmaker.domain.media.impl
+
+import com.example.playlistmaker.domain.media.PlaylistInteractor
+import com.example.playlistmaker.domain.media.PlaylistRepository
+import com.example.playlistmaker.domain.models.Playlist
+import kotlinx.coroutines.flow.Flow
+
+class PlaylistInteractorImpl(
+    private val repository: PlaylistRepository
+) : PlaylistInteractor {
+    override suspend fun createPlaylist(playlist: Playlist) {
+        repository.createPlaylist(playlist)
+    }
+
+    override suspend fun addTrackToPlaylist(trackId: String, playlist: Playlist): Boolean {
+        if (trackId in playlist.trackIds) return false
+
+        val updatedTrackIds = playlist.trackIds + trackId
+        repository.updatePlaylist(
+            playlist.copy(
+                trackIds = updatedTrackIds,
+                trackCount = updatedTrackIds.size
+            )
+        )
+        return true
+    }
+
+    override fun getPlaylists(): Flow<List<Playlist>> = repository.getPlaylists()
+}

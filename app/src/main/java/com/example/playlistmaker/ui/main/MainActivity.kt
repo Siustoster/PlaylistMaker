@@ -25,8 +25,9 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
         val bottomNavigationView = binding.bottomNavigationView
         bottomNavigationView.setupWithNavController(navController)
-        navController.addOnDestinationChangedListener {  _, destination, _ ->
-            binding.bottomNavigationView.isVisible=destination.id != R.id.trackFragment
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.bottomNavigationView.isVisible =
+                destination.id != R.id.trackFragment && destination.id != R.id.newPlaylistFragment
         }
     }
 

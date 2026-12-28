@@ -26,6 +26,21 @@
         android:padding="0dp"
 
         />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/playlistRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/newPlaylist"
+        tools:itemCount="4"
+        tools:listitem="@layout/playlist_item"
+        tools:visibility="visible" />
+
     <ImageView
         android:id="@+id/fav_placeholder_img"
         style="@style/searchErrorPlaceholder"
